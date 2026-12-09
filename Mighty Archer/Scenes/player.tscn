@@ -8,6 +8,9 @@
 [ext_resource type="Texture2D" uid="uid://b84ckyfmo4j24" path="res://Assets/Player/Huntress 2/Sprites/Character/Jump.png" id="5_tx1dd"]
 [ext_resource type="Texture2D" uid="uid://co4gowtc0wqug" path="res://Assets/Player/Huntress 2/Sprites/Character/Run.png" id="6_gymyn"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8g7t3"]
+size = Vector2(31, 35.5)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_pu2lt"]
 atlas = ExtResource("1_x3wgy")
 region = Rect2(0, 0, 100, 100)
@@ -311,24 +314,21 @@ animations = [{
 }],
 "loop": 1,
 "name": &"run",
-"speed": 10.0
+"speed": 8.0
 }]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_8g7t3"]
-size = Vector2(31, 35.5)
 
 [node name="player" type="CharacterBody2D" unique_id=953382089]
 script = ExtResource("1_3smsa")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=492756685]
-texture_filter = 1
-sprite_frames = SubResource("SpriteFrames_m3akh")
-animation = &"jump"
-frame_progress = 0.40958583
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2089798107]
 position = Vector2(0, -0.25)
 shape = SubResource("RectangleShape2D_8g7t3")
 
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=492756685]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_m3akh")
+animation = &"run"
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=702505804]
+scale = Vector2(0.8, 0.8)
 offset = Vector2(0, -60)

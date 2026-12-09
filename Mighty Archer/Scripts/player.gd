@@ -2,9 +2,10 @@ extends CharacterBody2D
 
 var health = 100
 
-const SPEED = 200.0
-const JUMP_VELOCITY = -400.0
+const SPEED = 170.0
+const JUMP_VELOCITY = -400
 
+  
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.

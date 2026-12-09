@@ -1,4 +1,8 @@
 [gd_scene format=3 uid="uid://gec3eos3m2ij"]
 
+[ext_resource type="PackedScene" uid="uid://c3krxb6e0ihap" path="res://Assets/Player/Huntress 2/Sprites/Character/level_1.tscn" id="1_jjgbg"]
+
 [node name="main" type="Node2D" unique_id=185431604]
 visible = false
+
+[node name="Level 1" parent="." unique_id=1084041952 instance=ExtResource("1_jjgbg")]
