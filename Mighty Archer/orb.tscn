@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://couopgwuupxke"]
 
 [ext_resource type="Texture2D" uid="uid://bfw8lro27ims3" path="res://Assets/background/New Piskel.png" id="1_ogqpy"]
+[ext_resource type="Script" uid="uid://jlrpmtx8qwti" path="res://orb.gd" id="1_xdlj8"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_m3akh"]
 radius = 6.0
@@ -82,6 +83,7 @@ animations = [{
 }]
 
 [node name="orb" type="Area2D" unique_id=1389106961]
+script = ExtResource("1_xdlj8")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=597815322]
 shape = SubResource("CircleShape2D_m3akh")

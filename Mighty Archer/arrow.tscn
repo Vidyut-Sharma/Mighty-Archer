@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://jcuvmrvjcdtt"]
+
+[ext_resource type="Script" uid="uid://kdw21axypqb" path="res://arrow.gd" id="1_2ndhl"]
+[ext_resource type="Texture2D" uid="uid://dapumjnq4wp2k" path="res://Assets/Player/Huntress 2/Sprites/Arrow/Move.png" id="1_l5ahi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ndhl"]
+atlas = ExtResource("1_l5ahi")
+region = Rect2(0, 0, 24, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_acd0x"]
+atlas = ExtResource("1_l5ahi")
+region = Rect2(24, 0, 24, 5)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gckpl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ndhl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_acd0x")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m3akh"]
+size = Vector2(6, 2)
+
+[node name="arrow" type="Area2D" unique_id=1019539159]
+script = ExtResource("1_2ndhl")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=516261346]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_gckpl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=473069565]
+texture_filter = 1
+position = Vector2(8, 0)
+shape = SubResource("RectangleShape2D_m3akh")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

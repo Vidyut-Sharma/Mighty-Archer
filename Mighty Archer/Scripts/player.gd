@@ -1,14 +1,20 @@
 extends CharacterBody2D
+@export var arrow_scene: PackedScene
 
 var health = 100
 
 const SPEED = 170.0
 const JUMP_VELOCITY = -400
-
+var alive = true
+var is_hurt = false
   
+var arrows = 3 # ooh the cool part. took me long enough to add this lol
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
+	if !alive :
+		return
+		
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
@@ -34,17 +40,24 @@ func _physics_process(delta: float) -> void:
 		
 	# Animations
 	
-	if not is_on_floor():
-		$AnimatedSprite2D.play("jump")
-	elif direction != 0:
-		$AnimatedSprite2D.play("run")
-	else:
-		$AnimatedSprite2D.play("idle")
+	if not is_hurt and ($AnimatedSprite2D.animation != "attack" or not $AnimatedSprite2D.is_playing() ):
+		#used AI to debug this line ToT
 		
-	if Input.is_action_just_pressed("leftclk") :
-
-	
-		$AnimatedSprite2D.play("attack")
+		if not is_on_floor():
+		
+			$AnimatedSprite2D.play("jump")
+			
+		elif direction != 0:
+			$AnimatedSprite2D.play("run")
+			
+		else:
+			$AnimatedSprite2D.play("idle")
+		
+		
+		#Attackkk!
+	if Input.is_action_just_pressed("leftclk") and arrows >0:
+		shoot()
+		
 		
 	  # for the flipping thing. 
 	if direction < 0:
@@ -55,7 +68,53 @@ func _physics_process(delta: float) -> void:
 
 	
 	move_and_slide()
+
+
+
+
+#this will make the sene reload after colission
+func die() :
+	alive= false
+	$AnimatedSprite2D.play("dead")
+	await$AnimatedSprite2D.animation_finished
+	get_tree().reload_current_scene()
+
+
+
+
+func take_damage(amount):
+	if not alive or is_hurt:
+		return
 	
+	health -= amount
+	print(health)
 	
+	if health <= 0:
+		die()
+		return
+		
+	is_hurt = true
+	$AnimatedSprite2D.play ( "hit")
+	await $AnimatedSprite2D.animation_finished
+	is_hurt= false
+
+
+func shoot():
+	if arrows<= 0 :
+		return
 	
+	arrows -= 1
+	
+	$AnimatedSprite2D.play("attack")
+	await $AnimatedSprite2D.animation_finished 
+	
+	var arrow = arrow_scene.instantiate()
+	get_parent().add_child(arrow)
+	arrow.global_position = global_position
+	
+	if $AnimatedSprite2D.flip_h:
+		arrow.speed = - 400
+		arrow.scale.x = -1
+	else :
+		arrow.speed = 400
 	

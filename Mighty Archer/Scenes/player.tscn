@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cshqyo25q5dl4" path="res://Scripts/player.gd" id="1_3smsa"]
 [ext_resource type="Texture2D" uid="uid://cqggoppdugylx" path="res://Assets/Player/Huntress 2/Sprites/Character/Attack.png" id="1_x3wgy"]
 [ext_resource type="Texture2D" uid="uid://by7er06meffl" path="res://Assets/Player/Huntress 2/Sprites/Character/Death.png" id="2_3smsa"]
+[ext_resource type="PackedScene" uid="uid://jcuvmrvjcdtt" path="res://arrow.tscn" id="2_8erm5"]
 [ext_resource type="Texture2D" uid="uid://4khv0yw6wmfp" path="res://Assets/Player/Huntress 2/Sprites/Character/Get Hit.png" id="3_8erm5"]
 [ext_resource type="Texture2D" uid="uid://devc0buql5o6p" path="res://Assets/Player/Huntress 2/Sprites/Character/Idle.png" id="4_f1ek2"]
 [ext_resource type="Texture2D" uid="uid://b84ckyfmo4j24" path="res://Assets/Player/Huntress 2/Sprites/Character/Jump.png" id="5_tx1dd"]
@@ -188,7 +189,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qqcod")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack",
 "speed": 10.0
 }, {
@@ -223,7 +224,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_vfarp")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"dead",
 "speed": 10.0
 }, {
@@ -237,7 +238,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ypfnu")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"hit",
 "speed": 8.0
 }, {
@@ -319,6 +320,7 @@ animations = [{
 
 [node name="player" type="CharacterBody2D" unique_id=953382089]
 script = ExtResource("1_3smsa")
+arrow_scene = ExtResource("2_8erm5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2089798107]
 position = Vector2(0, -0.25)
@@ -327,8 +329,4 @@ shape = SubResource("RectangleShape2D_8g7t3")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=492756685]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_m3akh")
-animation = &"run"
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=702505804]
-scale = Vector2(0.8, 0.8)
-offset = Vector2(0, -60)
+animation = &"attack"

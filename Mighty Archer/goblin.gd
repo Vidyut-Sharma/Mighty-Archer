@@ -1,7 +1,7 @@
 extends Area2D
 var direction = 1
 const SPEED = 70
-signal player_died
+var health = 100
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass
@@ -20,9 +20,22 @@ func _on_timer_timeout() -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	$AnimatedSprite2D.play("hit")
-	if body.name == "playerr" :
-		emit_signal('player_died')
+	if body.name == "player" :
+		$AnimatedSprite2D.play("attack")
+		await$AnimatedSprite2D.animation_finished
+		body.take_damage(40)
+
+
+# Arrow hit
+func take_damage(amount):
+	health -= (amount)
+	
+	if health <= 0 :
+		$AnimatedSprite2D.play("dead")
+		await $AnimatedSprite2D.animation_finished 
 		
-		pass
+		queue_free()
+	else :
+		$AnimatedSprite2D.play("hit")
+		
 		
