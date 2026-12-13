@@ -1,15 +1,17 @@
 extends CharacterBody2D
 @export var arrow_scene: PackedScene
-
+var fall_timer = 0.0
 var health = 100
-
-const SPEED = 170.0
+var jump_boost = false
+const SPEED = 180.0
 const JUMP_VELOCITY = -400
 var alive = true
 var is_hurt = false
-  
 var arrows = 3 # ooh the cool part. took me long enough to add this lol
 
+func _ready():    #so the lable allready shows how mnay arrows it has
+	update_arrows()
+	update_health()
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if !alive :
@@ -19,8 +21,12 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 
 	# Handle jump.
-	if Input.is_action_just_pressed("space") and is_on_floor():
+	if Input.is_action_pressed("space") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
+	
+	if Input.is_action_just_pressed("boost_jump") and is_on_floor() and jump_boost:
+		velocity.y = JUMP_VELOCITY*1.5
+		jump_boost = false
 
 		
 
@@ -65,7 +71,12 @@ func _physics_process(delta: float) -> void:
 	elif direction >0:
 		$AnimatedSprite2D.flip_h = false
 			
-
+	if not is_on_floor():
+		fall_timer += delta
+	else:
+		fall_timer = 0
+	if fall_timer >3 :
+		die()
 	
 	move_and_slide()
 
@@ -87,23 +98,32 @@ func take_damage(amount):
 		return
 	
 	health -= amount
-	print(health)
+	update_health()
+
 	
 	if health <= 0:
 		die()
 		return
 		
 	is_hurt = true
+	
 	$AnimatedSprite2D.play ( "hit")
 	await $AnimatedSprite2D.animation_finished
+	
 	is_hurt= false
-
-
+func update_health():
+	$Camera2D2/CanvasLayer/Health.text = "Health : " + str(health) 
+func update_arrows():
+	$Camera2D2/CanvasLayer/Label.text = "Arrows : " + str(arrows) + "/3"
+	
 func shoot():
+	
 	if arrows<= 0 :
 		return
 	
 	arrows -= 1
+	update_arrows()
+	
 	
 	$AnimatedSprite2D.play("attack")
 	await $AnimatedSprite2D.animation_finished 
@@ -116,5 +136,5 @@ func shoot():
 		arrow.speed = - 400
 		arrow.scale.x = -1
 	else :
-		arrow.speed = 400
+		arrow.speed = 450
 	

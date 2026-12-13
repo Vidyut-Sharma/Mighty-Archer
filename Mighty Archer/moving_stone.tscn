@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://b3g832s1gbjx6"]
+
+[ext_resource type="Texture2D" uid="uid://yi77rb0vakht" path="res://Assets/background/moving stone.png" id="1_h3bgw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gckpl"]
+size = Vector2(62, 14)
+
+[sub_resource type="Animation" id="Animation_h3bgw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_4aln5"]
+resource_name = "move"
+length = 4.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2, 4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(180, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_s2kuw"]
+_data = {
+&"RESET": SubResource("Animation_h3bgw"),
+&"move": SubResource("Animation_4aln5")
+}
+
+[node name="moving stone" type="Node2D" unique_id=1509306266]
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="." unique_id=1440268047]
+
+[node name="Sprite2D" type="Sprite2D" parent="AnimatableBody2D" unique_id=1730559659]
+texture_filter = 1
+position = Vector2(1, 15)
+texture = ExtResource("1_h3bgw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatableBody2D" unique_id=122300174]
+position = Vector2(1, 23)
+shape = SubResource("RectangleShape2D_gckpl")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="AnimatableBody2D" unique_id=873236793]
+libraries/ = SubResource("AnimationLibrary_s2kuw")
+autoplay = &"move"

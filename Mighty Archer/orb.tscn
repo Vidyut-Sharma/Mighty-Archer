@@ -48,7 +48,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_xdlj8")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"idle",
 "speed": 5.0
 }, {
@@ -77,10 +77,72 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_retvd")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"level finish",
 "speed": 10.0
 }]
+
+[sub_resource type="Animation" id="Animation_xdlj8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_2qvkr"]
+resource_name = "new_animation"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 0, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vx8ir"]
+_data = {
+&"RESET": SubResource("Animation_xdlj8"),
+&"new_animation": SubResource("Animation_2qvkr")
+}
 
 [node name="orb" type="Area2D" unique_id=1389106961]
 script = ExtResource("1_xdlj8")
@@ -91,4 +153,10 @@ shape = SubResource("CircleShape2D_m3akh")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=909859728]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_gckpl")
-animation = &"idle"
+animation = &"level finish"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1928007240]
+libraries/ = SubResource("AnimationLibrary_vx8ir")
+autoplay = &"new_animation"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

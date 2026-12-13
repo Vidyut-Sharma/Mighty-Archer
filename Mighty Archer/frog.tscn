@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://c6785j1eksi7y"]
+
+[ext_resource type="Script" uid="uid://boihrhsu0yily" path="res://frog.gd" id="1_6ekd3"]
+[ext_resource type="Texture2D" uid="uid://1ilw6j7myfio" path="res://Assets/background/frog and stuff.png" id="1_whe2r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ekd3"]
+atlas = ExtResource("1_whe2r")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_slgur"]
+atlas = ExtResource("1_whe2r")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_byod8"]
+atlas = ExtResource("1_whe2r")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gckpl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ekd3")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_slgur")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_byod8")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gckpl"]
+size = Vector2(29, 29)
+
+[node name="frog" type="Area2D" unique_id=1800894434]
+script = ExtResource("1_6ekd3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1727882756]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_gckpl")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1922491514]
+position = Vector2(1.5, -1.5)
+shape = SubResource("RectangleShape2D_gckpl")
+
+[node name="Timer" type="Timer" parent="." unique_id=2127084809]
+wait_time = 3.0
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

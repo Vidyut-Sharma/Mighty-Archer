@@ -240,7 +240,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"hit",
-"speed": 8.0
+"speed": 20.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -329,4 +329,4 @@ shape = SubResource("RectangleShape2D_8g7t3")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=492756685]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_m3akh")
-animation = &"attack"
+animation = &"hit"

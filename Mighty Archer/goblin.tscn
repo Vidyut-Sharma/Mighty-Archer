@@ -464,7 +464,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"dead",
-"speed": 15.0
+"speed": 25.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -647,14 +647,14 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cn27s"]
 size = Vector2(18, 25.5)
 
-[node name="goblin" type="Area2D" unique_id=1129422584]
+[node name="goblin" type="Area2D" unique_id=1491409556]
 script = ExtResource("1_vu5tg")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=745391155]
 texture_filter = 1
 position = Vector2(0, -3)
 sprite_frames = SubResource("SpriteFrames_gckpl")
-animation = &"hit"
+animation = &"dead"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1064417743]
 position = Vector2(4, 0.25)
