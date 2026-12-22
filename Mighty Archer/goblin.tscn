@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://blkhijxad2gac" path="res://Assets/Enemy/Undead Sprite Pack/SHEETS/undead_walk_sheet.png" id="2_u6mjv"]
 [ext_resource type="Texture2D" uid="uid://csl5kb1kabcs8" path="res://Assets/Enemy/Undead Sprite Pack/SHEETS/undead_hurt_sheet.png" id="3_eyhpr"]
 [ext_resource type="Texture2D" uid="uid://dpp7u1g3pls5e" path="res://Assets/Enemy/Undead Sprite Pack/SHEETS/undead_death_sheet.png" id="3_utad2"]
+[ext_resource type="AudioStream" uid="uid://8fby4shgtt8t" path="res://Assets/SFX/SwordSwing20.wav" id="7_3s2j4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_eyhpr"]
 atlas = ExtResource("2_macxp")
@@ -663,6 +664,9 @@ shape = SubResource("RectangleShape2D_cn27s")
 [node name="Timer" type="Timer" parent="." unique_id=1630044830]
 wait_time = 4.0
 autostart = true
+
+[node name="sword" type="AudioStreamPlayer2D" parent="." unique_id=963582029]
+stream = ExtResource("7_3s2j4")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

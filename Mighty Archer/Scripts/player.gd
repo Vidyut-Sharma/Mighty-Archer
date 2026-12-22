@@ -26,6 +26,7 @@ func _physics_process(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("boost_jump") and is_on_floor() and jump_boost:
 		velocity.y = JUMP_VELOCITY*1.5
+		$"jump boost".playing = true
 		jump_boost = false
 
 		
@@ -33,18 +34,11 @@ func _physics_process(delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction := Input.get_axis("left", "right")
+	
 	if direction:
 		velocity.x = direction * SPEED
-	
-		
-	
-		
-		
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
-		
-		
-	# Animations
 	
 	if not is_hurt and ($AnimatedSprite2D.animation != "attack" or not $AnimatedSprite2D.is_playing() ):
 		#used AI to debug this line ToT
@@ -52,14 +46,17 @@ func _physics_process(delta: float) -> void:
 		if not is_on_floor():
 		
 			$AnimatedSprite2D.play("jump")
+			$jump.playing = true
 			
 		elif direction != 0:
 			$AnimatedSprite2D.play("run")
 			
+			
 		else:
 			$AnimatedSprite2D.play("idle")
+			$walk.playing = true
 		
-		
+			
 		#Attackkk!
 	if Input.is_action_just_pressed("leftclk") and arrows >0:
 		shoot()
@@ -127,6 +124,7 @@ func shoot():
 	
 	$AnimatedSprite2D.play("attack")
 	await $AnimatedSprite2D.animation_finished 
+	$arrow.playing = true
 	
 	var arrow = arrow_scene.instantiate()
 	get_parent().add_child(arrow)

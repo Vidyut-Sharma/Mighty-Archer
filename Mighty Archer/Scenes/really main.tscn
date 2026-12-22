@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cpq2n2gg3j7yb"]
+
+[ext_resource type="Script" uid="uid://drfhmbj87xvj" path="res://Scenes/main.gd" id="1_spbdb"]
+[ext_resource type="PackedScene" uid="uid://c3krxb6e0ihap" path="res://Assets/Player/Huntress 2/Sprites/Character/level_1.tscn" id="2_a1brv"]
+
+[node name="main" type="Node2D" unique_id=185431604]
+visible = false
+script = ExtResource("1_spbdb")
+
+[node name="Level 1" parent="." unique_id=1084041952 instance=ExtResource("2_a1brv")]

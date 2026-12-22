@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://56cxm8cog2od"]
+
+[ext_resource type="Texture2D" uid="uid://b84ckyfmo4j24" path="res://Assets/Player/Huntress 2/Sprites/Character/Jump.png" id="1_epjlb"]
+[ext_resource type="Script" uid="uid://gmfpoawpxoj1" path="res://starting_ui.gd" id="1_iitf0"]
+[ext_resource type="FontFile" uid="uid://03va2dol2rdd" path="res://Assets/arcadeclassic/ARCADECLASSIC.TTF" id="2_iitf0"]
+[ext_resource type="Texture2D" uid="uid://bfw8lro27ims3" path="res://Assets/background/New Piskel.png" id="4_ynx0n"]
+[ext_resource type="FontFile" uid="uid://bvnxfpgs4y8r6" path="res://Assets/SFX/Orange Kid.otf" id="5_2ph8o"]
+
+[sub_resource type="Theme" id="Theme_lhv02"]
+
+[node name="Control" type="Control" unique_id=922496510]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_iitf0")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=392989006]
+texture_filter = 1
+layout_mode = 0
+offset_left = -1.0
+offset_top = -3.0
+offset_right = 640.0
+offset_bottom = 358.0
+
+[node name="Jump" type="Sprite2D" parent="." unique_id=1061433567]
+texture_filter = 1
+position = Vector2(-79, 255)
+scale = Vector2(3.6700003, 4.135)
+texture = ExtResource("1_epjlb")
+
+[node name="quit" type="Button" parent="." unique_id=976409235]
+layout_mode = 0
+offset_left = 217.0
+offset_top = 201.0
+offset_right = 416.0
+offset_bottom = 255.0
+theme = SubResource("Theme_lhv02")
+theme_override_colors/font_color = Color(0.9739019, 0.88806945, 7.70092e-07, 1)
+theme_override_colors/font_pressed_color = Color(0.7190316, 0.65404254, 3.85046e-07, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9668513, 0.6824597, 1)
+theme_override_fonts/font = ExtResource("2_iitf0")
+text = "QUIT"
+
+[node name="play" type="Button" parent="." unique_id=312597231]
+layout_mode = 0
+offset_left = 217.0
+offset_top = 137.0
+offset_right = 414.0
+offset_bottom = 186.0
+theme_override_colors/font_color = Color(0.972549, 0.8862745, 0, 1)
+theme_override_fonts/font = ExtResource("2_iitf0")
+toggle_mode = true
+button_mask = 0
+text = "PLAY"
+
+[node name="NewPiskel" type="Sprite2D" parent="." unique_id=1739750653]
+texture_filter = 1
+position = Vector2(610, 121)
+scale = Vector2(3.8958333, 3.3333333)
+texture = ExtResource("4_ynx0n")
+
+[node name="Label" type="Label" parent="." unique_id=1028255823]
+layout_mode = 0
+offset_left = 193.0
+offset_top = 27.0
+offset_right = 466.0
+offset_bottom = 99.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_2ph8o")
+theme_override_font_sizes/font_size = 59
+text = "Mighty Archer"
+
+[connection signal="pressed" from="quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="play" to="." method="_on_play_pressed"]

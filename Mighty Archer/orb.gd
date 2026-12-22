@@ -1,6 +1,8 @@
 extends Area2D
 func _on_body_entered(body):
 	if body.name == "player":
+		
+		$AudioStreamPlayer2D.playing = true
 		body.arrows = 3
 		body.update_arrows()
 		$AnimatedSprite2D.play("level finish")

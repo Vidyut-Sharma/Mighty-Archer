@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bfw8lro27ims3" path="res://Assets/background/New Piskel.png" id="1_ogqpy"]
 [ext_resource type="Script" uid="uid://jlrpmtx8qwti" path="res://orb.gd" id="1_xdlj8"]
+[ext_resource type="AudioStream" uid="uid://b8bbv8h627krp" path="res://Assets/SFX/powerUp.wav" id="3_2qvkr"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_m3akh"]
 radius = 6.0
@@ -158,5 +159,8 @@ animation = &"level finish"
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1928007240]
 libraries/ = SubResource("AnimationLibrary_vx8ir")
 autoplay = &"new_animation"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1715941339]
+stream = ExtResource("3_2qvkr")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
