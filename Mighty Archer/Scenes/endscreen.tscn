@@ -1,3 +1,56 @@
 [gd_scene format=3 uid="uid://dmkn5g38uh0dw"]
 
-[node name="Node2D" type="Node2D" unique_id=1363724493]
+[ext_resource type="Texture2D" uid="uid://bfw8lro27ims3" path="res://Assets/background/New Piskel.png" id="1_1nkry"]
+[ext_resource type="Script" uid="uid://cjgqy4xtiyy28" path="res://Scenes/endscreen.gd" id="1_uv0vl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uv0vl"]
+atlas = ExtResource("1_1nkry")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6njhj"]
+atlas = ExtResource("1_1nkry")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qp57f"]
+atlas = ExtResource("1_1nkry")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gna3x"]
+atlas = ExtResource("1_1nkry")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gckpl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uv0vl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6njhj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qp57f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gna3x")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 26.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gckpl"]
+radius = 8.0
+
+[node name="Node2D" type="Area2D" unique_id=1471280497]
+script = ExtResource("1_uv0vl")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=23249149]
+modulate = Color(1, 1, 0.34509805, 1)
+sprite_frames = SubResource("SpriteFrames_gckpl")
+frame_progress = 0.1778702
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=883478999]
+shape = SubResource("CircleShape2D_gckpl")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

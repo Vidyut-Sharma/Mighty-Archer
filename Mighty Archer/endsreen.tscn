@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://cintinca38yo3"]
+
+[ext_resource type="FontFile" uid="uid://03va2dol2rdd" path="res://Assets/arcadeclassic/ARCADECLASSIC.TTF" id="1_26vav"]
+[ext_resource type="Texture2D" uid="uid://devc0buql5o6p" path="res://Assets/Player/Huntress 2/Sprites/Character/Idle.png" id="2_8mb64"]
+[ext_resource type="Texture2D" uid="uid://bai00nfcu5gyr" path="res://Assets/Enemy/Undead Sprite Pack/SHEETS/undead_attack_sheet.png" id="3_0xn0j"]
+
+[node name="endsreen" type="Control" unique_id=624760060]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 14.0
+offset_right = 8.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="ColorRect" parent="." unique_id=1856175404]
+layout_mode = 0
+offset_left = -8.0
+offset_top = -14.0
+offset_right = 651.0
+offset_bottom = 364.0
+
+[node name="Label" type="Label" parent="." unique_id=1289042667]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 51.0
+offset_top = 35.0
+offset_right = 634.0
+offset_bottom = 215.0
+theme_override_fonts/font = ExtResource("1_26vav")
+theme_override_font_sizes/font_size = 44
+text = "You Finished the game!!!!"
+
+[node name="Idle" type="Sprite2D" parent="." unique_id=1714899558]
+position = Vector2(-734.125, 275.125)
+scale = Vector2(1.9162498, 2.6374998)
+texture = ExtResource("2_8mb64")
+
+[node name="UndeadAttackSheet" type="Sprite2D" parent="." unique_id=650731363]
+position = Vector2(1832, 250)
+scale = Vector2(2.4119391, 3.8723073)
+texture = ExtResource("3_0xn0j")
+flip_h = true

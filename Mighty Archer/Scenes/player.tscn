@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dw85ol8aammxu"]
 
-[ext_resource type="Script" uid="uid://cshqyo25q5dl4" path="res://Scripts/player.gd" id="1_3smsa"]
+[ext_resource type="Script" uid="uid://cshqyo25q5dl4" path="res://scenes and scripts/player.gd" id="1_3smsa"]
 [ext_resource type="Texture2D" uid="uid://cqggoppdugylx" path="res://Assets/Player/Huntress 2/Sprites/Character/Attack.png" id="1_x3wgy"]
 [ext_resource type="Texture2D" uid="uid://by7er06meffl" path="res://Assets/Player/Huntress 2/Sprites/Character/Death.png" id="2_3smsa"]
 [ext_resource type="PackedScene" uid="uid://jcuvmrvjcdtt" path="res://arrow.tscn" id="2_8erm5"]
