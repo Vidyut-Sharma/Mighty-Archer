@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://c6ihklvd8qp45"]
+
+[ext_resource type="Texture2D" uid="uid://d0d7b1cmwn0k5" path="res://Assets/Coin_Gems/MonedaD.png" id="1_d5gmh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0t63x"]
+atlas = ExtResource("1_d5gmh")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v7riw"]
+atlas = ExtResource("1_d5gmh")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pdq0q"]
+atlas = ExtResource("1_d5gmh")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w14il"]
+atlas = ExtResource("1_d5gmh")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h4etq"]
+atlas = ExtResource("1_d5gmh")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gckpl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0t63x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v7riw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pdq0q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w14il")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h4etq")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_m3akh"]
+radius = 7.0
+
+[node name="coin" type="Area2D" unique_id=509481112]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1613088400]
+sprite_frames = SubResource("SpriteFrames_gckpl")
+autoplay = "default"
+frame_progress = 0.26231137
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1974478835]
+shape = SubResource("CircleShape2D_m3akh")

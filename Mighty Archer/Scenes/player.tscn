@@ -175,7 +175,7 @@ region = Rect2(700, 0, 100, 100)
 [sub_resource type="SpriteFrames" id="SpriteFrames_m3akh"]
 animations = [{
 "frames": [{
-"duration": 1.0,
+"duration": 1.2,
 "texture": SubResource("AtlasTexture_pu2lt")
 }, {
 "duration": 1.0,
@@ -184,18 +184,18 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_7dp3o")
 }, {
-"duration": 1.0,
+"duration": 2.4,
 "texture": SubResource("AtlasTexture_h4iuc")
 }, {
-"duration": 1.0,
+"duration": 0.6,
 "texture": SubResource("AtlasTexture_fd4e3")
 }, {
-"duration": 1.0,
+"duration": 0.7,
 "texture": SubResource("AtlasTexture_qqcod")
 }],
 "loop": 0,
 "name": &"attack",
-"speed": 10.0
+"speed": 12.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -317,10 +317,21 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_c1k8q")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"run",
 "speed": 8.0
 }]
+
+[sub_resource type="Gradient" id="Gradient_pu2lt"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_m3akh"]
+gradient = SubResource("Gradient_pu2lt")
+width = 100
+height = 100
+fill = 1
+fill_from = Vector2(0.49411765, 0.48235294)
+fill_to = Vector2(0.7852941, 0.82058823)
 
 [node name="player" type="CharacterBody2D" unique_id=953382089]
 script = ExtResource("1_3smsa")
@@ -333,7 +344,10 @@ shape = SubResource("RectangleShape2D_8g7t3")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=492756685]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_m3akh")
-animation = &"hit"
+animation = &"attack"
+autoplay = "jump"
+frame = 5
+frame_progress = 1.0
 
 [node name="arrow" type="AudioStreamPlayer2D" parent="." unique_id=698431576]
 stream = ExtResource("9_tx1dd")
@@ -347,3 +361,10 @@ stream = ExtResource("11_gymyn")
 
 [node name="jump boost" type="AudioStreamPlayer2D" parent="." unique_id=691919653]
 stream = ExtResource("12_pu2lt")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=898543757]
+position = Vector2(0, -2.9999971)
+scale = Vector2(1.9949998, 1.7824999)
+color = Color(0.43093204, 0.9564629, 0.650912, 1)
+energy = 0.2
+texture = SubResource("GradientTexture2D_m3akh")

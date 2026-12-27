@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://kdw21axypqb" path="res://arrow.gd" id="1_2ndhl"]
 [ext_resource type="Texture2D" uid="uid://dapumjnq4wp2k" path="res://Assets/Player/Huntress 2/Sprites/Arrow/Move.png" id="1_l5ahi"]
+[ext_resource type="AudioStream" uid="uid://ctssg1626hhoc" path="res://Assets/SFX/djartmusic-arrow-swish_03-306040.mp3" id="3_acd0x"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2ndhl"]
 atlas = ExtResource("1_l5ahi")
@@ -39,5 +40,8 @@ sprite_frames = SubResource("SpriteFrames_gckpl")
 texture_filter = 1
 position = Vector2(8, 0)
 shape = SubResource("RectangleShape2D_m3akh")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1299172175]
+stream = ExtResource("3_acd0x")
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]

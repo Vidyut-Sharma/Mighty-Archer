@@ -2,15 +2,15 @@ extends Area2D
 
 
 var speed = 400
-
+var damage = 20
 func _ready():
 	$AnimatedSprite2D.play('default')
-
+	$AudioStreamPlayer2D.play()
 
 func _process(delta) :
 	position.x += speed*delta
 	
-func _on_area_entered(area):
-	if area.has_method("take_damage"):
-		area.take_damage(50)
-		queue_free()
+func _on_area_entered(body: Node2D):
+	if body.has_method("take_damage"):
+		body.take_damage(damage)
+	queue_free()

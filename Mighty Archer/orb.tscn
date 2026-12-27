@@ -145,6 +145,15 @@ _data = {
 &"new_animation": SubResource("Animation_2qvkr")
 }
 
+[sub_resource type="Gradient" id="Gradient_2qvkr"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_m3akh"]
+gradient = SubResource("Gradient_2qvkr")
+fill = 1
+fill_from = Vector2(0.5, 0.4970588)
+fill_to = Vector2(0.89705884, 0.11470588)
+
 [node name="orb" type="Area2D" unique_id=1389106961]
 script = ExtResource("1_xdlj8")
 
@@ -162,5 +171,12 @@ autoplay = &"new_animation"
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1715941339]
 stream = ExtResource("3_2qvkr")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1173884380]
+position = Vector2(-9.536743e-07, 1.9073486e-06)
+scale = Vector2(1.3515625, 1.3046875)
+color = Color(0.90588236, 0.90588236, 0.34509805, 1)
+energy = 0.2
+texture = SubResource("GradientTexture2D_m3akh")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -18,6 +18,8 @@
 [ext_resource type="PackedScene" uid="uid://b3g832s1gbjx6" path="res://moving_stone.tscn" id="15_lto34"]
 [ext_resource type="PackedScene" uid="uid://dmkn5g38uh0dw" path="res://Scenes/endscreen.tscn" id="17_at88k"]
 
+[sub_resource type="TileSet" id="TileSet_binxt"]
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8i23i"]
 texture = ExtResource("2_0iggp")
 texture_region_size = Vector2i(700, 400)
@@ -1729,20 +1731,22 @@ _data = {
 [node name="level 1" type="Node2D" unique_id=1084041952]
 script = ExtResource("1_at88k")
 
+[node name="TileMapLayer4" type="TileMapLayer" parent="." unique_id=1251095507]
+tile_set = SubResource("TileSet_binxt")
+
 [node name="TileMapLayer3" type="TileMapLayer" parent="." unique_id=1707303996]
 modulate = Color(0.84705883, 1, 1, 1)
 tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAD//wAAAAAAAAAAAAD//wEAAAAAAAAAAAAAAAEAAAAAAAAAAAABAAEAAAAAAAAAAAACAAEAAAAAAAAAAAADAAEAAAAAAAAAAAAAAP//AAAAAAAAAAABAP//AAAAAAAAAAACAP//AAAAAAAAAAADAP//AAAAAAAAAAAEAP//AAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAFAP//AAAAAAAAAAAGAP//AAAAAAAAAAAFAP7/AAAAAAAAAAAGAP7/AAAAAAAAAAAHAP7/AAAAAAAAAAAHAP//AAAAAAAAAAAIAP//AAAAAAAAAAAJAP//AAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAHAAEAAAAAAAAAAAAHAAIAAAAAAAAAAAAHAAMAAAAAAAAAAAAIAAIAAAAAAAAAAAAIAAMAAAAAAAAAAAAJAAIAAAAAAAAAAAAJAAMAAAAAAAAAAAAKAAIAAAAAAAAAAAAKAAMAAAAAAAAAAAALAAIAAAAAAAAAAAALAAMAAAAAAAAAAAAMAAIAAAAAAAAAAAAMAAMAAAAAAAAAAAAKAAQAAAAAAAAAAAALAAQAAAAAAAAAAAAMAAQAAAAAAAAAAAANAAMAAAAAAAAAAAANAAQAAAAAAAAAAAALAAUAAAAAAAAAAAALAAYAAAAAAAAAAAAMAAUAAAAAAAAAAAAMAAYAAAAAAAAAAAANAAUAAAAAAAAAAAANAAYAAAAAAAAAAAAGAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAIAAEAAAAAAAAAAAAKAAUAAAAAAAAAAAAKAAYAAAAAAAAAAAAHAAQAAAAAAAAAAAAIAAQAAAAAAAAAAAAJAAQAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_eu4gi")
 
 [node name="player" parent="." unique_id=953382089 instance=ExtResource("3_at88k")]
-position = Vector2(271, 179)
+position = Vector2(286, 377)
 scale = Vector2(0.9, 0.9)
 
 [node name="Camera2D2" type="Camera2D" parent="player" unique_id=2131149733]
 position = Vector2(4.444336, 1.111084)
 offset = Vector2(0, -60)
 script = ExtResource("4_btcbs")
-metadata/_edit_lock_ = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="player/Camera2D2" unique_id=1998710505]
 
@@ -1767,7 +1771,7 @@ theme_override_fonts/font = ExtResource("5_0iggp")
 text = "Health - 100"
 
 [node name="Jump boost" type="Label" parent="player/Camera2D2/CanvasLayer" unique_id=1359012673]
-modulate = Color(0.61688805, 0.41797036, 1.92523e-07, 1)
+modulate = Color(0.8627451, 0.90588236, 0, 1)
 texture_filter = 1
 offset_left = 247.0
 offset_top = 117.0
@@ -1790,47 +1794,8 @@ tile_set = SubResource("TileSet_m3akh")
 
 [node name="Enemies" type="Node2D" parent="." unique_id=1865261807]
 
-[node name="goblin" parent="Enemies" unique_id=1129422584 instance=ExtResource("10_1th2d")]
-position = Vector2(1137, 526)
-scale = Vector2(1.4, 1.4)
-
-[node name="goblin2" parent="Enemies" unique_id=212762692 instance=ExtResource("10_1th2d")]
-modulate = Color(0.97056574, 0.12270545, 0.111916445, 1)
-position = Vector2(1322, 172)
-scale = Vector2(1.4, 1.4)
-
-[node name="goblin3" parent="Enemies" unique_id=155253891 instance=ExtResource("10_1th2d")]
-modulate = Color(0.5399719, 0.5282563, 0.19515485, 1)
-position = Vector2(2586, 45)
-scale = Vector2(1.4, 1.4)
-
-[node name="goblin5" parent="Enemies" unique_id=1491409556 instance=ExtResource("10_1th2d")]
-modulate = Color(0.20691353, 0.20691356, 0.20691353, 1)
-position = Vector2(5997, 1453.9999)
-scale = Vector2(1.4, 1.4)
-
-[node name="goblin6" parent="Enemies" unique_id=1055684635 instance=ExtResource("10_1th2d")]
-modulate = Color(0.7834936, 7.2196127e-07, 0.4619035, 1)
-position = Vector2(7404, 1261.0001)
-scale = Vector2(1.4, 1.4)
-
-[node name="goblin7" parent="Enemies" unique_id=1025242151 instance=ExtResource("10_1th2d")]
-position = Vector2(7678, 1903)
-scale = Vector2(1.4, 1.4)
-
-[node name="goblin8" parent="Enemies" unique_id=1017099365 instance=ExtResource("10_1th2d")]
-position = Vector2(8631.001, 2124)
-scale = Vector2(1.4, 1.4)
-
-[node name="goblin9" parent="Enemies" unique_id=1117334261 instance=ExtResource("10_1th2d")]
-modulate = Color(0.27569968, 0.27569968, 0.27569965, 1)
-position = Vector2(8771, 2123.0002)
-scale = Vector2(1.4, 1.4)
-
-[node name="goblin4" parent="Enemies" unique_id=1005038911 instance=ExtResource("10_1th2d")]
-modulate = Color(0.5931336, 0.59313357, 0.59313357, 1)
-position = Vector2(3987, -114)
-scale = Vector2(1.4, 1.4)
+[node name="goblin" parent="." unique_id=1006461104 instance=ExtResource("10_1th2d")]
+position = Vector2(641, 371)
 
 [node name="orbs" type="Node" parent="." unique_id=161576247]
 
