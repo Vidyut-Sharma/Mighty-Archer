@@ -230,7 +230,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"dead",
-"speed": 10.0
+"speed": 22.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -344,9 +344,9 @@ shape = SubResource("RectangleShape2D_8g7t3")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=492756685]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_m3akh")
-animation = &"attack"
+animation = &"dead"
 autoplay = "jump"
-frame = 5
+frame = 9
 frame_progress = 1.0
 
 [node name="arrow" type="AudioStreamPlayer2D" parent="." unique_id=698431576]

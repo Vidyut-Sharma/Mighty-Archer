@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://dbn6lgobylqcl"]
+
+[ext_resource type="Script" uid="uid://cqv1fxox8xbed" path="res://you_died.gd" id="1_yakhx"]
+[ext_resource type="FontFile" uid="uid://dljimkj3q1erq" path="res://Assets/Orange Kid.ttf" id="2_kvk8g"]
+[ext_resource type="AudioStream" uid="uid://bstkft8b8yod1" path="res://Assets/SFX/freesound_community-wahdabdabuh-85972.mp3" id="3_kvk8g"]
+
+[node name="youDied" type="Control" unique_id=112177606]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yakhx")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=268310339]
+layout_mode = 0
+offset_left = -21.0
+offset_top = -11.0
+offset_right = 666.0
+offset_bottom = 371.0
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1695887497]
+layout_mode = 0
+offset_left = 154.0
+offset_top = 77.0
+offset_right = 496.0
+offset_bottom = 198.0
+theme_override_colors/font_color = Color(1, 0.050980393, 0.13333334, 1)
+theme_override_fonts/font = ExtResource("2_kvk8g")
+theme_override_font_sizes/font_size = 100
+text = "You Died...."
+
+[node name="Button" type="Button" parent="." unique_id=2079288554]
+layout_mode = 0
+offset_left = 560.0
+offset_top = 323.0
+offset_right = 625.0
+offset_bottom = 354.0
+theme_override_colors/font_color = Color(0.8537921, 0, 0.18789509, 1)
+theme_override_colors/icon_hover_color = Color(0.50733423, 0.17016304, 0, 1)
+text = "Replay"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1297128070]
+position = Vector2(560, 323)
+stream = ExtResource("3_kvk8g")
+pitch_scale = 0.8
+autoplay = true
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

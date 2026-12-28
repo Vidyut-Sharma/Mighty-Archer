@@ -9,6 +9,7 @@ var jump_count = 0
 var attack_animation: bool = false
 
 
+
 func _physics_process(delta: float) -> void:
 	
 	if not is_on_floor():
@@ -58,6 +59,8 @@ func _physics_process(delta: float) -> void:
 			
 			#-------------------------------------------Animations/sfx
 			
+		if Global.health <= 0:
+			get_tree().change_scene_to_file("res://you_died.tscn")
 			
 			# --------End of Physics Process--------------
 			
@@ -76,7 +79,13 @@ func shoot():
 					
 		Global.arrows -= 1
 				
-			
+
+	
 		
 			
 		
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body.name == "player":
+		get_tree().change_scene_to_file("res://you_died.tscn")

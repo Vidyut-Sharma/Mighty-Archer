@@ -1,5 +1,5 @@
 extends CharacterBody2D
-@export var speed: float = 130
+@export var speed: float = 80
 @onready var player: CharacterBody2D = $"../player"
 @export var gravity:float = 1200
 @export var gob_health : int = 100
@@ -7,16 +7,18 @@ var is_following = false
 var direction = 1
 var sound_play = false
 var is_attack = false
+var is_hurt = false
+
+
 func _ready() -> void:
 	pass
-	
-
 
 func _on_detection_area_body_entered(body: Node2D) -> void:
 	if body.name ==  "player":
 		if sound_play ==false:
 			$AudioStreamPlayer2D.play()
-			$"../player/Camera2D2".screen_shake(2, 150)
+			$"../player/Camera2D2".screen_shake(4, 150)
+			$AnimationPlayer.play("inraged")
 			sound_play= true
 		is_following= true
 		
@@ -40,7 +42,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 	
-	if is_attack == false :
+	if is_attack == false and is_hurt == false :
 		if velocity.x == 0:
 			$Area2D/AnimatedSprite2D.play("idle")
 		else:
@@ -49,14 +51,26 @@ func _physics_process(delta: float) -> void:
 		$Area2D/AnimatedSprite2D.flip_h = true
 	if direction == 1:
 		$Area2D/AnimatedSprite2D.flip_h = false
+	
+	if Global.health == 80:
+		$"../player/Camera2D2/CanvasLayer/heart_5".visible = false
 		
+	if Global.health == 60:
+		$"../player/Camera2D2/CanvasLayer/heart_4".visible = false
+		
+	if Global.health == 40:
+		$"../player/Camera2D2/CanvasLayer/heart_3".visible = false
+		
+	if Global.health == 20:
+		$"../player/Camera2D2/CanvasLayer/heart_2".visible = false
+			
 			
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:  # the goblins main small body
 	if body.name == "player":
 		is_attack = true
-		Global.health -= 20
+		Global.health -=20
 		$Area2D/AnimatedSprite2D.play("attack")
 		$sword.play()
 	
@@ -64,5 +78,26 @@ func _on_area_2d_body_entered(body: Node2D) -> void:  # the goblins main small b
 func take_damage(damage:int):
 	gob_health -= damage
 	if gob_health <= 0 :
+		is_following = false
 		queue_free()
 	
+
+
+func _on_area_2d_area_entered(area: Area2D) -> void:
+	if area.name == "arrow":
+		area.queue_free()
+		print("arrow hit")
+		gob_health -= 40
+		is_hurt = true
+		$Area2D/AnimatedSprite2D.play("hit")
+		$hurt_.play()
+		await $Area2D/AnimatedSprite2D.animation_finished
+		is_hurt = false
+		
+		
+		if gob_health <= 0 :
+			$Area2D/AnimatedSprite2D.play("dead")
+			$ded.playing=true
+			queue_free()
+			
+		
