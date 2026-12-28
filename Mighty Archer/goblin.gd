@@ -2,7 +2,7 @@ extends CharacterBody2D
 @export var speed: float = 80
 @onready var player: CharacterBody2D = $"../player"
 @export var gravity:float = 1200
-@export var gob_health : int = 100
+var gob_health = 100
 var is_following = false
 var direction = 1
 var sound_play = false
@@ -73,6 +73,8 @@ func _on_area_2d_body_entered(body: Node2D) -> void:  # the goblins main small b
 		Global.health -=20
 		$Area2D/AnimatedSprite2D.play("attack")
 		$sword.play()
+		await $Area2D/AnimatedSprite2D.animation_finished
+		is_attack  = false
 	
 
 func take_damage(damage:int):
@@ -83,21 +85,33 @@ func take_damage(damage:int):
 	
 
 
+
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	if area.name == "arrow":
+
+		if is_hurt:
+			return
+
 		area.queue_free()
 		print("arrow hit")
-		gob_health -= 40
+
 		is_hurt = true
+		gob_health -= 40
+		print("goblin health: ", gob_health)
+
+		if gob_health <= 0:
+			$Area2D/AnimatedSprite2D.play("dead")
+			$ded.play()
+
+			await $Area2D/AnimatedSprite2D.animation_finished
+			queue_free()
+			return
+
 		$Area2D/AnimatedSprite2D.play("hit")
 		$hurt_.play()
+
 		await $Area2D/AnimatedSprite2D.animation_finished
+
 		is_hurt = false
-		
-		
-		if gob_health <= 0 :
-			$Area2D/AnimatedSprite2D.play("dead")
-			$ded.playing=true
-			queue_free()
-			
+
 		
