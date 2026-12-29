@@ -87,7 +87,7 @@ func take_damage(damage:int):
 
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
-	if area.name == "arrow":
+	if area.scene_file_path.ends_with("arrow.tscn"):
 
 		if is_hurt:
 			return
@@ -113,5 +113,3 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		await $Area2D/AnimatedSprite2D.animation_finished
 
 		is_hurt = false
-
-		
