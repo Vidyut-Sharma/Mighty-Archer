@@ -63,6 +63,11 @@ func _physics_process(delta: float) -> void:
 		
 	if Global.health == 20:
 		$"../player/Camera2D2/CanvasLayer/heart_2".visible = false
+	if gob_health == 60:
+		speed = 100
+	if gob_health == 20:
+		speed = 120
+	
 			
 			
 
@@ -88,27 +93,27 @@ func take_damage(damage:int):
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	if area.scene_file_path.ends_with("arrow.tscn"):
-
+		
 		if is_hurt:
 			return
-
+		$hurt_.play()
 		area.queue_free()
 		print("arrow hit")
-
 		is_hurt = true
 		gob_health -= 40
 		print("goblin health: ", gob_health)
 
 		if gob_health <= 0:
 			$Area2D/AnimatedSprite2D.play("dead")
-			$ded.play()
+			
+			
 
 			await $Area2D/AnimatedSprite2D.animation_finished
+			
 			queue_free()
 			return
 
 		$Area2D/AnimatedSprite2D.play("hit")
-		$hurt_.play()
 
 		await $Area2D/AnimatedSprite2D.animation_finished
 
